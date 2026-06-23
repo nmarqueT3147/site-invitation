@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Invitation</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="topbar">
+    <input id="authCode" placeholder="Code d'accès" maxlength="10">
+    <button id="authBtn" class="btn small">Se connecter</button>
+    <button id="viewBtn" class="btn small" disabled>Voir derniers</button>
+  </div>
+
+  <div class="container">
+    <div id="step1" class="card active">
+      <h1>Veux-tu faire un date avec moi ?</h1>
+      <div class="buttons">
+        <button class="btn yes">Oui</button>
+        <button class="btn yes">Oui</button>
+      </div>
+    </div>
+
+    <div id="step2" class="card">
+      <h1>Que veux-tu manger ?</h1>
+      <div class="choices">
+        <button class="choice">Burger</button>
+        <button class="choice">Sushi</button>
+        <button class="choice">Salade</button>
+        <button class="choice" id="otherBtn">Autre</button>
+      </div>
+      <input type="text" id="otherInput" placeholder="Écris ce que tu veux..." style="display:none">
+      <div class="actions">
+        <button id="next2" class="btn" disabled>Suivant</button>
+      </div>
+    </div>
+
+    <div id="step3" class="card">
+      <h1>Quand es-tu disponible ?</h1>
+      <div class="date-row">
+        <label>Jour
+          <select id="day">
+            <option value="">Jour</option>
+          </select>
+        </label>
+        <label>Mois
+          <select id="month">
+            <option value="">Mois</option>
+            <option value="01">Janvier</option>
+            <option value="02">Février</option>
+            <option value="03">Mars</option>
+            <option value="04">Avril</option>
+            <option value="05">Mai</option>
+            <option value="06">Juin</option>
+            <option value="07">Juillet</option>
+            <option value="08">Août</option>
+            <option value="09">Septembre</option>
+            <option value="10">Octobre</option>
+            <option value="11">Novembre</option>
+            <option value="12">Décembre</option>
+          </select>
+        </label>
+      </div>
+      <div class="actions">
+        <button id="next3" class="btn" disabled>Suivant</button>
+      </div>
+    </div>
+
+    <div id="summary" class="card">
+      <h1>Merci !</h1>
+      <p id="summaryText"></p>
+    </div>
+  </div>
+
+  <!-- Overlay animé pour message indisponible -->
+  <div id="overlay" class="overlay hidden">
+    <div class="overlay-content">
+      <h2>JE NE SUIS PAS DISPONIBLE POUR TOI, DÉSOLÉ</h2>
+      <div class="emojis" id="emojiContainer"></div>
+    </div>
+  </div>
+
+  <!-- Modal pour voir les derniers remplissages -->
+  <div id="modal" class="modal hidden">
+    <div class="modal-inner">
+      <button id="closeModal" class="btn small">Fermer</button>
+      <h3>Dernières réponses</h3>
+      <ul id="submissionsList" class="submissions"></ul>
+    </div>
+  </div>
+
+  <script src="script.fixed.js"></script>
+  <div class="signature" aria-hidden="true">TON NATHAN</div>
+</body>
+</html>

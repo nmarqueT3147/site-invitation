@@ -1,0 +1,62 @@
+*{box-sizing:border-box;font-family:Inter, system-ui, Arial, sans-serif}
+html,body{height:100%;margin:0}
+body{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;background:linear-gradient(135deg,#ff80bf 0%,#ff3b3b 100%);color:#330017;padding-top:18px}
+.topbar{width:100%;max-width:760px;display:flex;gap:8px;align-items:center;margin-bottom:12px}
+.topbar input{flex:1;padding:8px;border-radius:8px;border:1px solid #ddd}
+.topbar .small{padding:8px 10px}
+.container{width:100%;max-width:480px;padding:24px}
+.card{background:rgba(255,255,255,0.95);border-radius:12px;padding:24px;margin-bottom:16px;display:none;box-shadow:0 8px 30px rgba(0,0,0,0.15)}
+.card.active{display:block}
+h1{margin:0 0 16px;font-size:1.4rem;color:#b3002d}
+.buttons,.choices{display:flex;gap:12px;flex-wrap:wrap}
+.btn, .choice{background:#ff6fa3;border:none;padding:10px 16px;border-radius:8px;color:white;font-weight:600;cursor:pointer}
+.choice{background:#ff3377}
+.choice.selected, .btn.primary{outline:3px solid rgba(255,51,119,0.18)}
+input[type=text]{width:100%;padding:10px;margin-top:12px;border-radius:8px;border:1px solid #ddd}
+.actions{margin-top:16px;text-align:right}
+select{padding:8px;border-radius:8px;border:1px solid #ddd}
+#summaryText{font-size:1rem;color:#6b0024}
+@media (max-width:520px){.container{padding:16px}}
+
+/* Overlay styles */
+.overlay{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none}
+.overlay.hidden{display:none}
+.overlay-content{background:rgba(255,255,255,0.95);padding:24px;border-radius:12px;box-shadow:0 10px 40px rgba(0,0,0,0.25);text-align:center;pointer-events:auto}
+.overlay-content h2{color:#8b0026;margin:0 0 12px}
+.emojis{position:relative;width:360px;height:120px;overflow:hidden;margin:0 auto}
+.emoji{position:absolute;font-size:36px;opacity:0.95}
+
+/* Animations: float from left to right and rotate */
+@keyframes floatLR{0%{transform:translateX(-120%) translateY(0) rotate(0deg);opacity:0}50%{opacity:1}100%{transform:translateX(120%) translateY(-40px) rotate(360deg);opacity:0}}
+@keyframes wiggle{0%{transform:rotate(-10deg)}50%{transform:rotate(10deg)}100%{transform:rotate(-10deg)}}
+.emoji.move{animation:floatLR linear forwards}
+.emoji.wiggle{animation:wiggle 0.6s infinite}
+
+/* Modal */
+.modal{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,0.4)}
+.modal.hidden{display:none}
+.modal-inner{background:white;padding:18px;border-radius:10px;max-width:600px;max-height:70vh;overflow:auto}
+.submissions{list-style:none;padding:0;margin:8px 0}
+.submissions li{padding:8px;border-bottom:1px solid #eee}
+
+/* small button */
+.btn.small{font-size:0.9rem}
+
+/* Signature bottom-right */
+.signature{
+  position:fixed;
+  right:14px;
+  bottom:14px;
+  font-size:28px;
+  font-weight:800;
+  color:#fff;
+  text-shadow:0 3px 10px rgba(0,0,0,0.45);
+  opacity:0.98;
+  pointer-events:none;
+  z-index:9999;
+  font-family:inherit;
+  transform:rotate(-2deg);
+}
+@media(min-width:520px){
+  .signature{font-size:34px}
+}
